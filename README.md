@@ -8,7 +8,7 @@
 
 ## Install
 
-Needs Rust from [rustup](https://rustup.rs). In Zed, run `zed: install dev extension` and choose this directory. After a change, press *Rebuild* on the extensions page.
+Needs Rust from [rustup](https://rustup.rs). Clone this repository, then run `zed: install dev extension` in Zed and choose the clone. After a change, press *Rebuild* on the extensions page.
 
 ## Which compiler is used
 
@@ -23,4 +23,6 @@ Open the directory of the package itself. From a directory above it, `bin/blood`
 - Completion, rename, references and formatting: `blood lsp` does not have them.
 - Tests whose names have escapes, `$` or backticks get no run button, as the name goes into a shell command.
 
-The grammar and the base of `highlights.scm` are from [tree-sitter-blood](https://github.com/anomalyco/tree-sitter-blood), under MIT.
+## License
+
+[Apache 2.0](LICENSE). The base of `highlights.scm` is from [tree-sitter-blood](https://github.com/anomalyco/tree-sitter-blood), under [MIT](LICENSE-tree-sitter-blood), as is the grammar that Zed fetches from there.
