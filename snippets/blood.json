@@ -1,0 +1,149 @@
+{
+  "ABOUTME header": {
+    "prefix": "aboutme",
+    "description": "Two lines that say what a file does",
+    "body": [
+      "// ABOUTME: ${1:What this file does.}",
+      "// ABOUTME: ${2:What else to know about it.}",
+      "$0"
+    ]
+  },
+  "Main function": {
+    "prefix": "main",
+    "description": "Entry point of a program",
+    "body": [
+      "pub fn main() -> u8 {",
+      "    ${0:0}",
+      "}"
+    ]
+  },
+  "Function": {
+    "prefix": "fn",
+    "description": "Function",
+    "body": [
+      "fn ${1:name}($2) -> ${3:u64} {",
+      "    ${0:0}",
+      "}"
+    ]
+  },
+  "Test": {
+    "prefix": "test",
+    "description": "Test",
+    "body": [
+      "test \"${1:does something}\" {",
+      "    assert ${0:true}",
+      "}"
+    ]
+  },
+  "Seeded test": {
+    "prefix": "testseed",
+    "description": "Test that runs with several seeds",
+    "body": [
+      "test \"${1:holds for every seed}\" (seed: u64) {",
+      "    assert ${0:seed == seed}",
+      "}"
+    ]
+  },
+  "Benchmark": {
+    "prefix": "bench",
+    "description": "Function for blood bench",
+    "body": [
+      "pub fn bench_${1:name}(mut b: std.perf.Bencher) -> u64 {",
+      "    let n: u64 = 0",
+      "    while b.step() { n = n.wrapping_add(${0:1}) }",
+      "    n",
+      "}"
+    ]
+  },
+  "Struct": {
+    "prefix": "struct",
+    "description": "Struct",
+    "body": [
+      "struct ${1:Name} {",
+      "    ${2:field}: ${3:u64},$0",
+      "}"
+    ]
+  },
+  "Enum": {
+    "prefix": "enum",
+    "description": "Enum",
+    "body": [
+      "enum ${1:Name} {",
+      "    ${2:First},",
+      "    ${3:Second},$0",
+      "}"
+    ]
+  },
+  "Trait": {
+    "prefix": "trait",
+    "description": "Trait",
+    "body": [
+      "trait ${1:Name} {",
+      "    fn ${2:method}(s: Self) -> ${3:u64}$0",
+      "}"
+    ]
+  },
+  "Test with services": {
+    "prefix": "testprovide",
+    "description": "Test with an in-memory file system or another layer",
+    "body": [
+      "test \"${1:does something}\" {",
+      "    provide { ${2:std.sys.MemFs} } {",
+      "        assert ${0:true}",
+      "    }",
+      "}"
+    ]
+  },
+  "For": {
+    "prefix": "for",
+    "description": "Loop over a collection",
+    "body": [
+      "for ${1:item} in ${2:items} {",
+      "    $0",
+      "}"
+    ]
+  },
+  "While": {
+    "prefix": "while",
+    "description": "Loop with a condition",
+    "body": [
+      "while ${1:ready} {",
+      "    $0",
+      "}"
+    ]
+  },
+  "If is": {
+    "prefix": "ifis",
+    "description": "Branch on a pattern",
+    "body": [
+      "if ${1:value} is .Some(${2:found}) {",
+      "    $0",
+      "}"
+    ]
+  },
+  "Let else": {
+    "prefix": "letelse",
+    "description": "Take a value out or leave",
+    "body": [
+      "let .Some(${1:found}) = ${2:value} else { ${3:return} }",
+      "$0"
+    ]
+  },
+  "Match": {
+    "prefix": "match",
+    "description": "Match on an option",
+    "body": [
+      "match ${1:value} {",
+      "    .Some(${2:found}) => {},",
+      "    .None => {},$0",
+      "}"
+    ]
+  },
+  "Try catch": {
+    "prefix": "catch",
+    "description": "Handle an error",
+    "body": [
+      "let ${1:result} = try { ${2:risky()?} } catch { ${3:Broken} { .. } => ${0:0} }"
+    ]
+  }
+}

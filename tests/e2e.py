@@ -17,6 +17,7 @@ def build(extension: pathlib.Path):
         subprocess.run(["bunx", "tree-sitter-cli", "build", "--wasm", "-o", "blood.wasm", "."], cwd=grammar, check=True)
     subprocess.run(["cargo", "build", "-q", "--release", "--target", "wasm32-wasip2", "--target-dir", "target/wasm"], cwd=ROOT, check=True)
     shutil.copytree(ROOT / "languages", extension / "languages")
+    shutil.copytree(ROOT / "snippets", extension / "snippets")
     shutil.copy(ROOT / "extension.toml", extension)
     shutil.copy(ROOT / "target/wasm/wasm32-wasip2/release/zed_blood.wasm", extension / "extension.wasm")
     (extension / "grammars").mkdir()
