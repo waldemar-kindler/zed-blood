@@ -3,6 +3,7 @@
 [Blood](https://github.com/anomalyco/blood) in [Zed](https://zed.dev), using the compiler that each project pins.
 
 - Syntax colours, outline, indentation, brackets and Vim text objects
+- Code, emphasis and links coloured in `///` comments
 - `blood lsp`: errors while you type, hover, go to definition, symbols
 - Run buttons beside tests and `main`
 - Tasks for `blood test` (all, this file, or those that failed), `check`, `run`, `build`, `lint`, `lint --fix` and `bench`

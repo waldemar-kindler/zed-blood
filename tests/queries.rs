@@ -130,6 +130,7 @@ fn fixture_parses_without_errors() {
 fn every_query_fits_the_grammar() {
     for name in [
         "highlights",
+        "injections",
         "brackets",
         "indents",
         "outline",
@@ -231,6 +232,35 @@ fn run_buttons_are_only_beside_names_that_are_safe_in_a_shell() {
     };
     assert_eq!(run("blood-test"), ["a square's area"]);
     assert_eq!(run("blood-main"), ["main"]);
+}
+
+#[test]
+fn doc_comments_are_read_as_markdown() {
+    let source =
+        "/// Adds a *small* `Square` to [these](https://example.com).\n// Not `here`.\nfn f() {}\n";
+    let query = query("injections.scm");
+    assert_eq!(
+        query.property_settings(0)[0].value.as_deref(),
+        Some("markdown-inline")
+    );
+    let docs = texts("injections.scm", "injection.content", source);
+    assert_eq!(docs, [source.lines().next().unwrap()]);
+
+    let mut markdown = Parser::new();
+    let inline = tree_sitter_md::INLINE_LANGUAGE.into();
+    markdown.set_language(&inline).unwrap();
+    let tree = markdown.parse(&docs[0], None).unwrap();
+    let root = tree.root_node();
+    let found: Vec<_> = (0..root.named_child_count())
+        .filter_map(|at| root.named_child(at as _))
+        .map(|node| (node.kind(), &docs[0][node.byte_range()]))
+        .collect();
+    let expected = [
+        ("emphasis", "*small*"),
+        ("code_span", "`Square`"),
+        ("inline_link", "[these](https://example.com)"),
+    ];
+    assert_eq!(found, expected);
 }
 
 #[test]
