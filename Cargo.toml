@@ -1,0 +1,20 @@
+# ABOUTME: Rust crate of the Zed extension, which Zed compiles to WebAssembly.
+# ABOUTME: The dev-dependencies let the tests run the queries against the real grammar.
+[package]
+name = "zed-blood"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+zed_extension_api = "0.7.0"
+
+[dev-dependencies]
+libloading = "0.9.1"
+serde_json = "1.0.158"
+toml = "1.2.3"
+tree-sitter = "0.27.3"
+tree-sitter-language = "0.1.9"

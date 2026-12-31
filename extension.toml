@@ -1,0 +1,16 @@
+# ABOUTME: Manifest of the Zed extension for the Blood programming language.
+# ABOUTME: Pins the grammar and declares the language server that src/lib.rs starts.
+id = "blood"
+name = "Blood"
+description = "Blood language support that uses each project's own compiler"
+version = "0.1.0"
+schema_version = 1
+authors = ["Waldemar Kindler"]
+
+[grammars.blood]
+repository = "https://github.com/anomalyco/tree-sitter-blood"
+rev = "53868306130cb4039580b2d12bf9d57684f93ab8"
+
+[language_servers.blood]
+name = "Blood"
+languages = ["Blood"]

@@ -1,0 +1,15 @@
+# ABOUTME: Editing behaviour of Blood files in Zed: comments, brackets and indentation.
+# ABOUTME: The scopes "string" and "comment" are defined in overrides.scm.
+name = "Blood"
+grammar = "blood"
+path_suffixes = ["blood"]
+first_line_pattern = '^#!.*\bblood\b'
+line_comments = ["// ", "/// "]
+tab_size = 4
+autoclose_before = ";:.,=}])>"
+brackets = [
+  { start = "{", end = "}", close = true, newline = true },
+  { start = "[", end = "]", close = true, newline = true },
+  { start = "(", end = ")", close = true, newline = true },
+  { start = "\"", end = "\"", close = true, newline = false, not_in = ["string", "comment"] },
+]

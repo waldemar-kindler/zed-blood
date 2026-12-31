@@ -1,0 +1,43 @@
+/// A shape with an area.
+pub trait Shape {
+    fn area(s: Self) -> f64
+}
+
+pub struct Square {
+    pub side: f64,
+}
+
+impl Shape for Square {
+    fn area(s: Self) -> f64 {
+        s.side * s.side
+    }
+}
+
+pub enum Size {
+    Small,
+    Large,
+}
+
+const LIMIT: f64 = 10.0
+
+// Not a doc comment (with a bracket.
+pub fn size(s: Square) -> Size {
+    if s.area() < LIMIT { .Small } else { .Large }
+}
+
+pub fn main() -> u8 {
+    let label = "a (string)"
+    0
+}
+
+test "a square's area" {
+    assert Square { side: 2.0 }.area() == 4.0
+}
+
+test "runs `nothing` in a shell" {
+    assert true
+}
+
+test "has an \"escape\"" {
+    assert true
+}
