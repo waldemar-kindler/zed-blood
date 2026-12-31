@@ -14,7 +14,7 @@ def build(extension: pathlib.Path):
     if not (grammar / "src/parser.c").exists():
         sys.exit("run `cargo test --test queries` first: it fetches the grammar")
     if not (grammar / "blood.wasm").exists():
-        subprocess.run(["bunx", "tree-sitter-cli", "build", "--wasm", "-o", "blood.wasm", "."], cwd=grammar, check=True)
+        subprocess.run(["bunx", "tree-sitter-cli@0.27.3", "build", "--wasm", "-o", "blood.wasm", "."], cwd=grammar, check=True)
     subprocess.run(["cargo", "build", "-q", "--release", "--target", "wasm32-wasip2", "--target-dir", "target/wasm"], cwd=ROOT, check=True)
     shutil.copytree(ROOT / "languages", extension / "languages")
     shutil.copytree(ROOT / "snippets", extension / "snippets")

@@ -1,0 +1,22 @@
+# ABOUTME: Keeps the pinned actions and crates up to date with a pull request a week.
+# ABOUTME: Waits a week after a release, so that a compromised one is likely to be noticed first.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
+  - package-ecosystem: cargo
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      crates:
+        patterns: ["*"]

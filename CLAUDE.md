@@ -20,3 +20,5 @@ Set `BLOOD` to the absolute path of a real compiler, unless `blood` is on `PATH`
 - The defaults of a snippet have to compile. `tests/snippets.rs` lists those that are statements.
 - "blood debug" is made from the command of the task "blood run": `src/debug.rs` swaps its last word for a build. Zed runs that build, then asks the extension for the program.
 - The extension may run one script, which finds the package. It is in `src/debug.rs` and, word for word, in `extension.toml`.
+- GitHub runs all of this on a Mac for every change, and daily with the newest Blood. zizmor audits the workflow: pin actions to commits, give jobs only the rights they need, and use no cache or secrets. Check changes with `uvx zizmor --persona pedantic .`.
+- The version of Blood that changes are tested with is in `.github/install-blood.sh`, with its checksum.
