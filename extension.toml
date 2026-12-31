@@ -16,3 +16,11 @@ rev = "53868306130cb4039580b2d12bf9d57684f93ab8"
 [language_servers.blood]
 name = "Blood"
 languages = ["Blood"]
+
+[debug_locators.blood]
+
+# Finds the package whose program is to be debugged; the script is FIND_PACKAGE in src/debug.rs.
+[[capabilities]]
+kind = "process:exec"
+command = "sh"
+args = ["-c", '''cd "$1" && until [ -e package.blood ] || [ . -ef "$2" ] || [ . -ef / ]; do cd ..; done && pwd''', "sh", "*", "*"]

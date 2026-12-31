@@ -11,10 +11,12 @@ Set `BLOOD` to the absolute path of a real compiler, unless `blood` is on `PATH`
 
 ## Good to know
 
-- `src/compiler.rs` decides on the compiler, `languages/blood/` holds the rest.
+- `src/compiler.rs` decides on the compiler of the language server, `src/debug.rs` on what is debugged, `languages/blood/` holds the rest.
 - Zed uses the last pattern of `highlights.scm` that captures a node, so members come before functions. The official file has them the other way round, which colours method calls as properties.
 - To update the grammar, change `rev` in `extension.toml` and run the tests.
 - Zed puts task variables into the text of a shell command. `runnables.scm` keeps out names that are unsafe there.
 - The commands in `tasks.json` all begin with the same search for `bin/blood`, as a task cannot refer to a script of the extension. Change it in all of them.
 - `blood build` writes to the current directory, so its task goes to the package first. The other commands find the package themselves.
 - The defaults of a snippet have to compile. `tests/snippets.rs` lists those that are statements.
+- "blood debug" is made from the command of the task "blood run": `src/debug.rs` swaps its last word for a build. Zed runs that build, then asks the extension for the program.
+- The extension may run one script, which finds the package. It is in `src/debug.rs` and, word for word, in `extension.toml`.

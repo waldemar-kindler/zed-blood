@@ -39,7 +39,7 @@
   },
   {
     "label": "blood run",
-    "command": "\"$(case \"$ZED_DIRNAME/\" in (\"$ZED_WORKTREE_ROOT/\"*) until [ -x bin/blood ] || [ . -ef \"$ZED_WORKTREE_ROOT\" ] || [ . -ef / ]; do cd ..; done; [ -x bin/blood ] && echo \"$(pwd)/bin/blood\" || echo blood;; (*) echo blood;; esac)\" run",
+    "command": "until [ -e package.blood ] || [ . -ef \"$ZED_WORKTREE_ROOT\" ] || [ . -ef / ]; do cd ..; done; \"$(case \"$ZED_DIRNAME/\" in (\"$ZED_WORKTREE_ROOT/\"*) until [ -x bin/blood ] || [ . -ef \"$ZED_WORKTREE_ROOT\" ] || [ . -ef / ]; do cd ..; done; [ -x bin/blood ] && echo \"$(pwd)/bin/blood\" || echo blood;; (*) echo blood;; esac)\" run",
     "cwd": "$ZED_DIRNAME",
     "save": "all",
     "show_command": false,

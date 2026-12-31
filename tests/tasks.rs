@@ -1,18 +1,13 @@
 // ABOUTME: Runs the commands of tasks.json as Zed would, with a real Blood compiler.
 // ABOUTME: Covers packages below the directory that is open, and where their compiler may be.
 mod common;
+#[path = "common/editor.rs"]
+mod editor;
 
-use common::{Scratch, cache, compiler, package};
-use std::{
-    fs,
-    os::unix::fs::PermissionsExt,
-    path::{Path, PathBuf},
-    process::Command,
-};
+use common::{Scratch, package};
+use editor::{Editor, NO_BLOOD, install, tasks};
 
-const TASKS: &str = include_str!("../languages/blood/tasks.json");
 const SHAPES: &str = include_str!("fixtures/shapes.blood");
-const NO_BLOOD: &str = "/usr/bin:/bin";
 /// A benchmark, and a clone that `blood lint --fix` takes out.
 const EXTRAS: &str = "
 pub fn bench_count(mut b: std.perf.Bencher) -> u64 {
@@ -23,75 +18,6 @@ pub fn bench_count(mut b: std.perf.Bencher) -> u64 {
 
 fn copied(text: str) -> str { text.clone().clone() }
 ";
-
-fn tasks() -> Vec<serde_json::Value> {
-    serde_json::from_str(TASKS).unwrap()
-}
-
-/// Puts a script that runs the real compiler into a directory.
-fn install(bin: &Path) {
-    fs::create_dir_all(bin).unwrap();
-    let script = bin.join("blood");
-    let text = format!("#!/bin/sh\nexec '{}' \"$@\"\n", compiler().display());
-    fs::write(&script, text).unwrap();
-    fs::set_permissions(&script, fs::Permissions::from_mode(0o755)).unwrap();
-}
-
-/// An open directory and a file in it.
-struct Editor {
-    worktree: PathBuf,
-    file: PathBuf,
-    path: String,
-}
-
-impl Editor {
-    fn new(worktree: &Path, file: PathBuf) -> Self {
-        Editor {
-            worktree: worktree.to_path_buf(),
-            file,
-            path: NO_BLOOD.to_string(),
-        }
-    }
-
-    /// Puts the values of the variables into a text, in the way of Zed.
-    fn fill(&self, text: &str) -> String {
-        let value = |name: &str| match name {
-            "ZED_FILE" => Ok(Some(self.file.display().to_string())),
-            "ZED_DIRNAME" => Ok(Some(self.file.parent().unwrap().display().to_string())),
-            "ZED_WORKTREE_ROOT" => Ok(Some(self.worktree.display().to_string())),
-            "ZED_CUSTOM_name" => Ok(Some("a square's area".to_string())),
-            zed if zed.starts_with("ZED_") => Err(format!("{zed} is not known to this test")),
-            _ => Ok(None),
-        };
-        shellexpand::env_with_context(text, value)
-            .unwrap()
-            .into_owned()
-    }
-
-    /// Runs the task with this label and returns its success and output.
-    fn run(&self, label: &str) -> (bool, String) {
-        let tasks = tasks();
-        let task = tasks.iter().find(|task| task["label"] == label);
-        let task = task.unwrap_or_else(|| panic!("no task {label:?}"));
-        let shell = Command::new("/bin/zsh")
-            .args(["-f", "-c", &self.fill(task["command"].as_str().unwrap())])
-            .current_dir(self.fill(task["cwd"].as_str().unwrap()))
-            .env("PATH", &self.path)
-            .env("BLOOD_CACHE_DIR", cache())
-            .output()
-            .unwrap();
-        let output = [shell.stdout, shell.stderr].concat();
-        (
-            shell.status.success(),
-            String::from_utf8_lossy(&output).into_owned(),
-        )
-    }
-
-    fn passes(&self, label: &str, expected: &str) {
-        let (ok, output) = self.run(label);
-        assert!(ok && output.contains(expected), "{label}: {output}");
-    }
-}
 
 #[test]
 fn every_task_works_in_a_package_below_the_open_directory() {
@@ -174,4 +100,18 @@ fn every_run_button_has_a_task() {
     for line in runnables.lines().filter(|line| line.contains("#set! tag")) {
         assert!(tags.iter().any(|tag| line.contains(tag)), "{line}");
     }
+}
+
+#[test]
+fn a_program_runs_in_its_package() {
+    let scratch = Scratch::new("cwd");
+    let source = "pub fn main() -> u8 {
+    provide { std.sys.Host } {
+        if std.sys.Fs.exists(\"package.blood\") ?? false { 0 } else { 3 }
+    }
+}
+";
+    let editor = Editor::new(&scratch.0, package(&scratch.0.join("shapes"), source));
+    install(&scratch.0.join("bin"));
+    editor.passes("blood run", "");
 }
